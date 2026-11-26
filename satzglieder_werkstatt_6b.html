@@ -205,7 +205,7 @@ textarea.kurz { min-height: 170px; }
 <header class="stack">
   <div class="eyebrow">Übung zur 2. Klassenarbeit Deutsch · Klasse 6b</div>
   <h1>Satzglieder bestimmen und Texte überarbeiten</h1>
-  <p class="muted">Sieben Übungen zum Arbeitsblatt „Der Mord zur Kaffeezeit“ und „Indizien und Fingerabdrücke“. Jede Übung prüft deine Antwort sofort. Du kannst alles so oft wiederholen, wie du willst.</p>
+  <p class="muted">Zwölf Übungen zum Arbeitsblatt „Der Mord zur Kaffeezeit“ und „Indizien und Fingerabdrücke“. Jede Übung prüft deine Antwort sofort. Du kannst alles so oft wiederholen, wie du willst.</p>
 </header>
 
 <section class="merk stack" aria-labelledby="merk-h">
@@ -352,6 +352,78 @@ textarea.kurz { min-height: 170px; }
   </div>
 </section>
 
+<section class="merk stack" aria-labelledby="mehr-h">
+  <h2 id="mehr-h">Zusatztraining: Text überarbeiten</h2>
+  <p>Hier übst du die vier Proben an neuen Krimi-Texten. Die Übungen 8 und 9 gehören zu Teil A (Umstellprobe, Ersatzprobe), die Übungen 10 und 11 zu Teil B (Weglassprobe, Erweiterungsprobe). In Übung 12 überarbeitest du einen ganzen Text allein.</p>
+</section>
+
+<!-- Übung 8 -->
+<section class="stack aufgabe" aria-labelledby="u8-h">
+  <div class="eyebrow">Übung 8 · Mehr Umstellprobe</div>
+  <h2 id="u8-h">Vier Sätze, viele Möglichkeiten</h2>
+  <p>Stelle jeden Satz so um, dass ein <strong>anderes</strong> Satzglied am Anfang steht. Das gestrichelte Verb bleibt an zweiter Stelle. Probiere ruhig mehrere Lösungen aus.</p>
+  <div class="stack" id="um2-list"></div>
+</section>
+
+<!-- Übung 9 -->
+<section class="stack aufgabe" aria-labelledby="u9-h">
+  <div class="eyebrow">Übung 9 · Mehr Ersatzprobe</div>
+  <h2 id="u9-h">Wiederholungen ersetzen</h2>
+  <p>In beiden Texten wiederholen sich Nomen. Wähle in jeder Lücke ein Pronomen oder ein anderes passendes Wort. Achte darauf, dass der Sinn gleich bleibt.</p>
+  <h3>Text 1: Der Zeuge</h3>
+  <div data-ui="er2" data-kind="luecke"></div>
+  <h3>Text 2: Die Spürhündin</h3>
+  <div data-ui="er3" data-kind="luecke"></div>
+</section>
+
+<!-- Übung 10 -->
+<section class="stack aufgabe" aria-labelledby="u10-h">
+  <div class="eyebrow">Übung 10 · Mehr Weglassprobe</div>
+  <h2 id="u10-h">Was ist überflüssig?</h2>
+  <p>Tippe die Stellen an, die du streichen kannst, weil sie selbstverständlich sind oder etwas doppelt sagen. Angaben, die der Satz braucht, bleiben stehen.</p>
+  <h3>Text 1: Im Wohnzimmer</h3>
+  <div data-ui="wl2" data-kind="weg"></div>
+  <h3>Text 2: Der Anruf</h3>
+  <div data-ui="wl3" data-kind="weg"></div>
+</section>
+
+<!-- Übung 11 -->
+<section class="stack aufgabe" aria-labelledby="u11-h">
+  <div class="eyebrow">Übung 11 · Mehr Erweiterungsprobe</div>
+  <h2 id="u11-h">Genauer werden</h2>
+  <p>Wähle in jeder Lücke die Angabe, die zur <strong>Frage in Klammern</strong> passt und den Satz genauer macht.</p>
+  <h3>Text 1: Am Tatort</h3>
+  <div data-ui="ew2" data-kind="luecke"></div>
+  <h3>Text 2: Die Beschreibung</h3>
+  <div data-ui="ew3" data-kind="luecke"></div>
+</section>
+
+<!-- Übung 12 -->
+<section class="stack aufgabe" aria-labelledby="u12-h">
+  <div class="eyebrow">Übung 12 · Alle vier Proben</div>
+  <h2 id="u12-h">Überarbeite den Text allein</h2>
+  <p>Dieser Text ist neu. Wende in Teil A die Umstellprobe und die Ersatzprobe an, in Teil B die Weglassprobe und die Erweiterungsprobe. Schreibe den ganzen Text neu.</p>
+  <div class="card stack">
+    <h3>Der Einbruch</h3>
+    <p class="vorher"><strong>A:</strong> Der Dieb kletterte in der Nacht durch das Fenster. Der Dieb nahm im Wohnzimmer den Schmuck. Der Dieb versteckte den Schmuck dann in einer Tasche.</p>
+    <p class="vorher"><strong>B:</strong> Die Nachbarin, die neben dem Haus wohnt, hörte ein Geräusch. Sie rief mit dem Telefon die Polizei an.</p>
+    <div class="feld">
+      <label for="txt-c">Dein überarbeiteter Text</label>
+      <textarea class="kurz" id="txt-c" placeholder="In der Nacht kletterte …"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" type="button" id="m2-show">Lösungsvorschlag anzeigen</button>
+  </div>
+  <div class="muster" id="muster2" hidden>
+    <div class="teil">Teil A</div>
+    <p><span class="pq">In der Nacht</span> kletterte der Dieb durch das Fenster. <span class="pq">Im Wohnzimmer</span> nahm <span class="sg">er</span> den Schmuck. <span class="pq">Dann</span> versteckte <span class="sg">der Einbrecher</span> <span class="sg">ihn</span> in einer Tasche.</p>
+    <div class="teil">Teil B</div>
+    <p>Die Nachbarin hörte <span class="sg">gegen Mitternacht</span> ein <span class="sg">lautes</span> Geräusch. Sie rief <span class="sg">sofort</span> die Polizei an.</p>
+    <p class="why">Gelb ohne Strich: umgestellt. Gelb mit grünem Strich: ersetzt (Teil A) oder ergänzt (Teil B). Gestrichen sind „die neben dem Haus wohnt“ und „mit dem Telefon“, denn beides ist selbstverständlich. Deine Lösung darf anders aussehen, wenn kein Satz mehr gleich anfängt und nichts doppelt gesagt wird.</p>
+  </div>
+</section>
+
 <section class="stack" aria-labelledby="err-h">
   <h2 id="err-h">Typische Fehler in der Klassenarbeit</h2>
   <div class="card">
@@ -455,20 +527,21 @@ textarea.kurz { min-height: 170px; }
 
   /* ---------- Übung 3: Umstellprobe ---------- */
   /* parts: Satzglieder in Originalreihenfolge; verb: Index des gebeugten Verbs; last: Index, der am Ende bleibt; ok: erlaubte neue Reihenfolgen; frei: jede Reihenfolge mit Verb an Stelle 2 */
-  const UM = [
+  const UM1 = [
     { parts: ["er", "wartete", "am Tatort", "lange", "auf die beiden"], verb: 1, frei: true, pron: 0, tip: "Zum Aufwärmen ein Satz aus dem Krimi. Hier gibt es viele richtige Lösungen." },
     { parts: ["ein Indiz", "könnte", "ein Fingerabdruck auf einem Gegenstand", "sein"], verb: 1, last: 3, ok: ["2,1,0,3"] },
     { parts: ["die Indizien", "muss", "der Kommissar", "alle", "aufnehmen"], verb: 1, last: 4, ok: ["2,1,0,3,4"] },
     { parts: ["Indizien", "sind", "streng genommen", "kein Beweis"], verb: 1, ok: ["2,1,0,3"] }
   ];
   function satzText(u, order) { return order.map(function (p, k) { return k === 0 ? cap(u.parts[p]) : u.parts[p]; }).join(" ") + "."; }
-  UM.forEach(function (u, n) {
+  function umstell(listId, UM, pre) { UM.forEach(function (u, k0) {
+    const n = pre + k0;
     const el = document.createElement("div"); el.className = "bau";
     const orig = u.parts.map(function (_, i) { return i; });
     el.innerHTML = '<p class="vorher">' + (u.tip ? esc(u.tip) + " " : "") + 'Ausgangssatz: <strong>' + esc(satzText(u, orig)) + '</strong></p>' +
       '<div class="zeile" id="umz' + n + '" aria-label="Dein neuer Satz"></div><div class="bank" id="umb' + n + '"></div>' +
       '<div class="row"><button class="btn sec" type="button" id="umr' + n + '">Neu anfangen</button><span class="fb" id="umf' + n + '" aria-live="polite"></span></div>';
-    $("um-list").appendChild(el);
+    $(listId).appendChild(el);
     let order = [];
     const bankOrder = shuffle(orig);
     function draw() {
@@ -492,6 +565,17 @@ textarea.kurz { min-height: 170px; }
     });
     $("umr" + n).addEventListener("click", function () { order = []; draw(); });
     draw();
+  }); }
+  umstell("um-list", UM1, "");
+
+  /* ---------- Bedienelemente für das Zusatztraining ---------- */
+  document.querySelectorAll("[data-ui]").forEach(function (d) {
+    const pre = d.dataset.ui, kind = d.dataset.kind;
+    d.className = "stack";
+    d.innerHTML = '<div class="text' + (kind === "luecke" ? " luecke" : "") + '" id="' + pre + '-text"></div>' +
+      (kind === "weg" ? '<div class="legend"><span class="l-hit">richtig gestrichen</span><span class="l-miss">kann auch weg</span><span class="l-extra">muss bleiben</span></div>' : "") +
+      '<div class="row"><button class="btn" type="button" id="' + pre + '-check">Prüfen</button><button class="btn sec" type="button" id="' + pre + '-reset">Zurücksetzen</button><span class="fb" id="' + pre + '-fb" aria-live="polite"></span></div>' +
+      '<ul class="whylist" id="' + pre + '-why"></ul>';
   });
 
   /* ---------- Lückentexte (Übung 4 und 6) ---------- */
@@ -547,7 +631,7 @@ textarea.kurz { min-height: 170px; }
 
   /* ---------- Übung 5: Weglassprobe ---------- */
   /* [Text, antippbar?, streichbar?, Begründung] */
-  const WL = [
+  const WL1 = [
     ["Fingerabdrücke, "],
     ["die jeder Mensch hat,", 1, 1, "Das weiß jeder. Der Nebensatz macht den Satz nur lang."],
     [" sind "],
@@ -566,17 +650,18 @@ textarea.kurz { min-height: 170px; }
     ["weil sie ein Indiz sein könnten", 1, 0, "Das ist die Begründung. Ohne sie fehlt der Zusammenhang."],
     ["."]
   ];
-  $("wl-text").innerHTML = WL.map(function (w, i) {
+  function weglass(pre, WL) {
+  $(pre + "-text").innerHTML = WL.map(function (w, i) {
     return w[1] ? '<button type="button" class="tok seg" aria-pressed="false" data-i="' + i + '">' + esc(w[0]) + '</button>' : esc(w[0]);
   }).join("");
-  $("wl-text").addEventListener("click", function (e) {
+  $(pre + "-text").addEventListener("click", function (e) {
     const b = e.target.closest(".tok"); if (!b) return;
     b.classList.remove("hit", "miss", "extra");
     b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
   });
-  $("wl-check").addEventListener("click", function () {
+  $(pre + "-check").addEventListener("click", function () {
     let hit = 0, wrong = 0, total = 0; const why = [];
-    $("wl-text").querySelectorAll(".tok").forEach(function (b) {
+    $(pre + "-text").querySelectorAll(".tok").forEach(function (b) {
       const w = WL[Number(b.dataset.i)]; const on = b.getAttribute("aria-pressed") === "true";
       b.classList.remove("hit", "miss", "extra");
       if (w[2]) total++;
@@ -584,17 +669,107 @@ textarea.kurz { min-height: 170px; }
       else if (on && !w[2]) { b.classList.add("extra"); wrong++; why.push('<li class="no">„' + esc(w[0]) + '“ muss bleiben: ' + esc(w[3]) + '</li>'); }
       else if (!on && w[2]) { b.classList.add("miss"); why.push('<li class="no">„' + esc(w[0]) + '“ kann auch weg: ' + esc(w[3]) + '</li>'); }
     });
-    $("wl-why").innerHTML = why.join("");
-    if (hit === total && !wrong) fb($("wl-fb"), "ok", "Genau diese vier Stellen sind überflüssig.");
-    else fb($("wl-fb"), "no", hit + " von " + total + " gefunden" + (wrong ? ", " + wrong + " zu viel gestrichen" : "") + ".");
+    $(pre + "-why").innerHTML = why.join("");
+    if (hit === total && !wrong) fb($(pre + "-fb"), "ok", "Genau diese Stellen sind überflüssig.");
+    else fb($(pre + "-fb"), "no", hit + " von " + total + " gefunden" + (wrong ? ", " + wrong + " zu viel gestrichen" : "") + ".");
   });
-  $("wl-reset").addEventListener("click", function () {
-    $("wl-text").querySelectorAll(".tok").forEach(function (b) { b.classList.remove("hit", "miss", "extra"); b.setAttribute("aria-pressed", "false"); });
-    $("wl-why").innerHTML = ""; fb($("wl-fb"), "", "");
+  $(pre + "-reset").addEventListener("click", function () {
+    $(pre + "-text").querySelectorAll(".tok").forEach(function (b) { b.classList.remove("hit", "miss", "extra"); b.setAttribute("aria-pressed", "false"); });
+    $(pre + "-why").innerHTML = ""; fb($(pre + "-fb"), "", "");
+  });
+  }
+  weglass("wl", WL1);
+
+  /* ---------- Zusatztraining (Übung 8 bis 12) ---------- */
+  umstell("um2-list", [
+    { parts: ["der Kommissar", "untersucht", "am Morgen", "den Tatort"], verb: 1, frei: true, pron: 0 },
+    { parts: ["die Zeugin", "hörte", "gestern Abend", "im Treppenhaus", "laute Schritte"], verb: 1, frei: true, pron: 0 },
+    { parts: ["der Täter", "hat", "die Handschuhe", "im Garten", "versteckt"], verb: 1, last: 4, frei: true, pron: 0 },
+    { parts: ["die Polizei", "sperrt", "wegen der Spurensuche", "die Straße"], verb: 1, frei: true, pron: 0 }
+  ], "b");
+
+  const REP2 = "Das Nomen stand gerade erst da. Ersetze es.";
+  luecken("er2", [
+    "Ein Zeuge hat den Einbruch beobachtet. Die Polizistin befragt ",
+    { o: [["ihn", 1, "Passt. „ihn“ steht für den Zeugen."], ["den Zeugen", 0, REP2], ["sie", -1, "„sie“ passt nicht zu „der Zeuge“."]] },
+    " genau. ",
+    { o: [["Er", 1, "Passt. „Er“ steht für den Zeugen."], ["Der Mann", 1, "Passt. „Der Mann“ ist ein anderes Wort für den Zeugen."], ["Der Zeuge", 0, REP2], ["Es", -1, "„Es“ passt nicht zu einem männlichen Nomen."]] },
+    " erzählt, dass der Einbrecher eine Tasche trug. ",
+    { o: [["Der Unbekannte", 1, "Passt. Gemeint ist weiter der Einbrecher."], ["Der Einbrecher", 0, REP2], ["Der Zeuge", -1, "Dann wäre der Zeuge weggelaufen. Der Sinn ändert sich."]] },
+    " lief mit ",
+    { o: [["ihr", 1, "Passt. „ihr“ steht für die Tasche."], ["der Tasche", 0, REP2], ["ihm", -1, "„ihm“ passt nicht zu „die Tasche“."]] },
+    " zum Bahnhof."
+  ], "Alle Wiederholungen sind ersetzt.");
+  luecken("er3", [
+    "Die Spürhündin Bella sucht im Garten nach Spuren. ",
+    { o: [["Sie", 1, "Passt. „Sie“ steht für die Spürhündin."], ["Das Tier", 1, "Passt. „Das Tier“ ist ein Oberbegriff für die Hündin."], ["Die Spürhündin", 0, REP2], ["Er", -1, "„Er“ passt nicht zu „die Spürhündin“."]] },
+    " schnüffelt an einem Schuh. ",
+    { o: [["Ihn", 1, "Passt. „Ihn“ steht für den Schuh."], ["Den Schuh", 0, REP2], ["Sie", -1, "„Sie“ wäre die Hündin. Verloren hat der Täter aber den Schuh."]] },
+    " hat der Täter verloren. Die Ermittler bringen ",
+    { o: [["das Fundstück", 1, "Passt. „Fundstück“ ist ein anderes Wort für den gefundenen Schuh."], ["den Schuh", 0, REP2], ["den Täter", -1, "Der Sinn ändert sich: Ins Labor kommt der Schuh, nicht der Täter."]] },
+    " ins Labor, weil ",
+    { o: [["sie", 1, "Passt. „sie“ steht für die Ermittler."], ["die Ermittler", 0, REP2], ["er", -1, "„er“ passt nicht zum Plural „die Ermittler … wollen“."]] },
+    " dort mehr herausfinden wollen."
+  ], "Alle Wiederholungen sind ersetzt.");
+
+  weglass("wl2", [
+    ["Der Kommissar"],
+    [", der ein Kommissar ist,", 1, 1, "Der Nebensatz wiederholt nur, was schon dasteht."],
+    [" betritt "],
+    ["mit seinen Füßen", 1, 1, "Selbstverständlich: Womit sonst sollte er den Raum betreten?"],
+    [" "],
+    ["das Wohnzimmer", 1, 0, "Ohne das Objekt ist der Satz unvollständig: Was betritt er?"],
+    [". Dort entdeckt er "],
+    ["mit den Augen", 1, 1, "Selbstverständlich: Entdecken kann man nur mit den Augen."],
+    [" ein "],
+    ["offenes", 1, 0, "Wichtig: Gerade das offene Fenster ist die Spur."],
+    [" Fenster. Der Dieb ist "],
+    ["vermutlich", 1, 0, "Wichtig: Es ist nur eine Vermutung, kein Beweis."],
+    [" durch dieses Fenster "],
+    ["aus dem Wohnzimmer", 1, 1, "Wiederholung: Dass es um das Wohnzimmer geht, steht schon im ersten Satz."],
+    [" geflohen."]
+  ]);
+  weglass("wl3", [
+    ["Um 20 Uhr", 1, 0, "Die genaue Uhrzeit ist eine wichtige Angabe."],
+    [" "],
+    ["am Abend", 1, 1, "Doppelt: 20 Uhr ist immer am Abend."],
+    [" klingelt das Telefon. Eine Nachbarin"],
+    [", die nebenan wohnt,", 1, 1, "Selbstverständlich: Eine Nachbarin wohnt immer nebenan."],
+    [" meldet "],
+    ["einen Knall", 1, 0, "Ohne das Objekt fehlt, was sie meldet."],
+    [". Die Polizisten "],
+    ["von der Polizei", 1, 1, "Doppelt: Polizisten sind immer von der Polizei."],
+    [" fahren sofort "],
+    ["zu ihr", 1, 0, "Wichtig: Sonst weiß man nicht, wohin sie fahren."],
+    ["."]
+  ]);
+
+  luecken("ew2", [
+    "Der Kommissar untersucht ",
+    { q: "Wann?", o: [["am frühen Morgen", 1, "Passt. Die Angabe beantwortet die Frage „Wann?“."], ["im Keller", -1, "Das beantwortet „Wo?“, gefragt ist „Wann?“."], ["gründlich", -1, "Das beantwortet „Wie?“, gefragt ist „Wann?“."]] },
+    " den Tatort. Er findet ",
+    { q: "Wo?", o: [["unter dem Sofa", 1, "Passt. Die Angabe beantwortet die Frage „Wo?“."], ["nach einer Stunde", -1, "Das beantwortet „Wann?“, gefragt ist „Wo?“."], ["zufällig", -1, "Das beantwortet „Wie?“, gefragt ist „Wo?“."]] },
+    " einen Handschuh ",
+    { q: "Woraus?", o: [["aus schwarzem Leder", 1, "Passt. Jetzt kann man sich den Handschuh genau vorstellen."], ["am Abend", -1, "Das beantwortet „Wann?“ und sagt nichts über den Handschuh."], ["dort", -1, "Das beantwortet „Wo?“ und sagt nichts über den Handschuh."]] },
+    "."
+  ], "Alle drei Ergänzungen passen zur Frage.");
+  luecken("ew3", [
+    "Die Zeugin beschreibt den Täter ",
+    { q: "Wie?", o: [["sehr genau", 1, "Passt. Die Angabe beantwortet die Frage „Wie?“."], ["im Büro", -1, "Das beantwortet „Wo?“, gefragt ist „Wie?“."], ["am Nachmittag", -1, "Das beantwortet „Wann?“, gefragt ist „Wie?“."]] },
+    ". Er trug eine ",
+    { q: "Was für eine?", o: [["dunkelblaue", 1, "Passt. Das Adjektiv beschreibt die Jacke genauer."], ["gestern", -1, "Das beantwortet „Wann?“ und beschreibt die Jacke nicht."], ["dort", -1, "Das beantwortet „Wo?“ und beschreibt die Jacke nicht."]] },
+    " Jacke und lief ",
+    { q: "Wohin?", o: [["zum Bahnhof", 1, "Passt. Die Angabe beantwortet die Frage „Wohin?“."], ["sehr schnell", -1, "Das beantwortet „Wie?“, gefragt ist „Wohin?“."], ["um Mitternacht", -1, "Das beantwortet „Wann?“, gefragt ist „Wohin?“."]] },
+    "."
+  ], "Alle drei Ergänzungen passen zur Frage.");
+
+  $("m2-show").addEventListener("click", function () {
+    const m = $("muster2"); m.hidden = !m.hidden;
+    $("m2-show").textContent = m.hidden ? "Lösungsvorschlag anzeigen" : "Lösungsvorschlag ausblenden";
   });
 
   /* ---------- Übung 7: Text schreiben ---------- */
-  ["txt-a", "txt-b"].forEach(function (id) {
+  ["txt-a", "txt-b", "txt-c"].forEach(function (id) {
     const t = $(id); const saved = load("sgw-" + id); if (saved) t.value = saved;
     t.addEventListener("input", function () { store("sgw-" + id, t.value); });
   });
