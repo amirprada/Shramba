@@ -1,0 +1,607 @@
+<title>Satzglied-Werkstatt 6b</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: Deutschheft auf Linienpapier mit rotem Rand – eine Lesespalte, nummerierte Übungen wie im Heft, Spickzettel oben */
+:root {
+  --paper: #fbfcfe;
+  --line-paper: #e4eaf4;
+  --margin: #e8b4b0;
+  --ink: #1b2233;
+  --muted: #5d6778;
+  --blue: #1f4fd1;        /* Füllertinte */
+  --blue-soft: #e6edff;
+  --red: #c8352b;         /* Korrekturstift */
+  --red-soft: #fde9e7;
+  --green: #1d7a4a;
+  --green-soft: #e3f4ea;
+  --amber: #9a6400;
+  --amber-soft: #fff3cf;
+  --card: #ffffff;
+  --line: #cfd7e4;
+  --hl: #fff2b3;          /* Textmarker */
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12161f; --line-paper: #1c2230; --margin: #5a2a28; --ink: #e7ebf3; --muted: #9aa4b6;
+    --blue: #8fb0ff; --blue-soft: #1d2744; --red: #ff8a7f; --red-soft: #3a1f1c; --green: #6fd39d; --green-soft: #15301f;
+    --amber: #f0c45a; --amber-soft: #3a2f10; --card: #181d28; --line: #2c3446; --hl: #4a4115; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12161f; --line-paper: #1c2230; --margin: #5a2a28; --ink: #e7ebf3; --muted: #9aa4b6;
+  --blue: #8fb0ff; --blue-soft: #1d2744; --red: #ff8a7f; --red-soft: #3a1f1c; --green: #6fd39d; --green-soft: #15301f;
+  --amber: #f0c45a; --amber-soft: #3a2f10; --card: #181d28; --line: #2c3446; --hl: #4a4115; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--line-paper) 1px, transparent 1px);
+  background-size: 100% 28px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 72px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; position: relative; }
+@media (min-width: 980px) {
+  .wrap::before { content: ""; position: absolute; left: -36px; top: -32px; bottom: -72px; width: 2px; background: var(--margin); }
+}
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; }
+ul, ol { margin: 0; padding-left: 1.3em; max-width: 65ch; }
+li { margin-block: 3px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.92rem; }
+mark { background: var(--hl); color: inherit; padding: 0 3px; border-radius: 2px; }
+strong { font-weight: 700; }
+
+/* Karten und Kästen */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.merk { background: var(--blue-soft); border-left: 4px solid var(--blue); border-radius: 0 10px 10px 0; padding: 16px 20px; }
+.aufgabe { border-left: 4px solid var(--red); padding-left: 16px; }
+.aufgabe .eyebrow { margin-bottom: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Aussagen (Zeugen) */
+.zeuge { background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 12px 16px; font-size: 0.95rem; }
+.zeuge b { color: var(--blue); }
+
+/* Buttons und Eingaben */
+button { font: inherit; cursor: pointer; }
+.btn { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 700; font-family: var(--f-display); }
+.btn.sec { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+.btn:focus-visible, .chip:focus-visible, .tok:focus-visible, .sort-item:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+input[type="text"], textarea, select {
+  font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%;
+}
+textarea { min-height: 260px; line-height: 1.55; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+label { font-weight: 700; font-size: 0.92rem; }
+.feld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.loes { background: var(--green-soft); border-left: 3px solid var(--green); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.95rem; }
+.fb { font-weight: 700; min-height: 1.6em; }
+.fb.ok { color: var(--green); }
+.fb.no { color: var(--red); }
+.fb.mid { color: var(--amber); }
+
+/* Sortieren: sachlich oder nicht */
+.sort-list { display: flex; flex-direction: column; gap: 8px; }
+.sort-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.sort-item .choice { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; font-weight: 700; }
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sort-item.right { border-color: var(--green); }
+.sort-item.wrong { border-color: var(--red); }
+.sort-item .why { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 520px) { .sort-item { grid-template-columns: 1fr; } }
+
+/* Reihenfolge */
+.order-list { display: flex; flex-direction: column; gap: 8px; }
+.order-item { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: center; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--ink); }
+.order-item .num { font-family: var(--f-mono); font-weight: 600; width: 32px; height: 32px; border-radius: 50%; border: 1.5px dashed var(--line); display: grid; place-items: center; color: var(--muted); }
+.order-item.done { border-color: var(--green); }
+.order-item.done .num { background: var(--green); border-color: var(--green); color: #fff; }
+.order-item.shake { animation: shake 0.3s; border-color: var(--red); }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .order-item.shake { animation: none; } }
+
+/* Lückentext */
+.luecke { line-height: 2.1; max-width: 70ch; }
+.luecke select { width: auto; display: inline-block; padding: 2px 6px; margin: 0 2px; font-weight: 700; }
+.luecke select.ok { border-color: var(--green); background: var(--green-soft); }
+.luecke select.no { border-color: var(--red); background: var(--red-soft); }
+
+/* Tempus-Text */
+.text { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; line-height: 2; max-width: 72ch; }
+.tok { background: none; border: 0; padding: 0 1px; color: inherit; font: inherit; border-radius: 3px; border-bottom: 2px solid transparent; }
+.tok:hover { background: var(--hl); }
+.tok[aria-pressed="true"] { border-bottom-color: var(--blue); background: var(--blue-soft); }
+.tok.hit { border-bottom-color: var(--green); background: var(--green-soft); }
+.tok.miss { border-bottom-color: var(--red); background: var(--red-soft); }
+.tok.extra { text-decoration: line-through; color: var(--red); background: var(--red-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .l-hit::before { background: var(--green-soft); border-bottom: 2px solid var(--green); }
+.legend .l-miss::before { background: var(--red-soft); border-bottom: 2px solid var(--red); }
+.legend .l-extra::before { background: var(--red-soft); }
+
+/* Tabellen */
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tbl th, .tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-family: var(--f-display); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.tbl td.ok { background: var(--green-soft); }
+.tbl td.no { background: var(--red-soft); }
+.tbl td.ok::after { content: " ✓"; color: var(--green); font-weight: 700; }
+.tbl .verb { font-family: var(--f-mono); font-weight: 600; }
+.tblwrap { overflow-x: auto; }
+.tbl input[type="text"] { min-width: 150px; }
+.tbl select { min-width: 150px; }
+.why { font-size: 0.9rem; color: var(--muted); }
+
+/* Bericht-Check */
+.check-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; }
+.check-list li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+.check-list .ico { font-weight: 700; }
+.check-list li.ok .ico { color: var(--green); }
+.check-list li.no .ico { color: var(--red); }
+.check-list li.warn .ico { color: var(--amber); }
+.counter { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); }
+.muster { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.muster .pq { background: var(--hl); border-radius: 2px; padding: 0 2px; }
+.muster .teil { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+details summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.fehler li { margin-block: 6px; }
+.fehler s { color: var(--red); }
+.fehler em { font-style: normal; color: var(--green); font-weight: 700; }
+
+/* Ergänzungen für die Satzglied-Werkstatt */
+select.ok { border-color: var(--green); background: var(--green-soft); }
+select.no { border-color: var(--red); background: var(--red-soft); }
+select.mid { border-color: var(--amber); background: var(--amber-soft); }
+textarea.kurz { min-height: 170px; }
+.sg { background: var(--hl); border-bottom: 3px solid var(--green); padding: 0 3px; border-radius: 2px; color: inherit; }
+.satz { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 10px; }
+.satz .nr { font-family: var(--f-mono); font-weight: 600; color: var(--red); padding-top: 2px; }
+.satz .inner { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.satz .wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.satz.right { border-color: var(--green); }
+.satz.wrong { border-color: var(--red); }
+.satz-list { display: flex; flex-direction: column; gap: 10px; }
+.vorher { font-size: 0.95rem; color: var(--muted); }
+.bau { background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.bau.right { border-color: var(--green); }
+.zeile { min-height: 46px; border-bottom: 2px solid var(--blue); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-bottom: 6px; }
+.zeile:empty::before { content: "Tippe unten die Satzglieder in neuer Reihenfolge an."; color: var(--muted); font-size: 0.9rem; }
+.bank { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; }
+.glied { border: 1.5px solid var(--blue); background: var(--blue-soft); color: var(--ink); border-radius: 6px; padding: 5px 10px; font-weight: 700; text-align: left; }
+.glied.verb { border-style: dashed; }
+.glied:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.proben { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.proben h3 { color: var(--blue); }
+.tok.seg { border-bottom: 2px dotted var(--muted); }
+.whylist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.whylist li.ok { color: var(--green); }
+.whylist li.no { color: var(--red); }
+.tbl td:first-child { min-width: 200px; }
+</style>
+
+<div class="wrap">
+
+<header class="stack">
+  <div class="eyebrow">Übung zur 2. Klassenarbeit Deutsch · Klasse 6b</div>
+  <h1>Satzglieder bestimmen und Texte überarbeiten</h1>
+  <p class="muted">Sieben Übungen zum Arbeitsblatt „Der Mord zur Kaffeezeit“ und „Indizien und Fingerabdrücke“. Jede Übung prüft deine Antwort sofort. Du kannst alles so oft wiederholen, wie du willst.</p>
+</header>
+
+<section class="merk stack" aria-labelledby="merk-h">
+  <h2 id="merk-h">Spickzettel: Satzglieder erfragen</h2>
+  <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th>Satzglied</th><th>Frage</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Subjekt</strong></td><td>Wer oder was …?</td><td><mark>Der Kommissar</mark> ermittelt.</td></tr>
+        <tr><td><strong>Prädikat</strong></td><td>Was tut …? Was geschieht?</td><td>Der Kommissar <mark>ermittelt</mark>.</td></tr>
+        <tr><td><strong>Akkusativobjekt</strong></td><td>Wen oder was …?</td><td>Er findet <mark>eine Spur</mark>.</td></tr>
+        <tr><td><strong>Dativobjekt</strong></td><td>Wem …?</td><td>Er dankt <mark>dem Zeugen</mark>.</td></tr>
+        <tr><td><strong>Genitivobjekt</strong></td><td>Wessen …?</td><td>Er beschuldigt ihn <mark>des Diebstahls</mark>.</td></tr>
+        <tr><td><strong>Adverbiale Bestimmung des Ortes</strong></td><td>Wo? Wohin? Woher?</td><td>Er wartet <mark>im Büro</mark>.</td></tr>
+        <tr><td><strong>Adverbiale Bestimmung der Zeit</strong></td><td>Wann? Wie lange? Seit wann?</td><td>Er kommt <mark>um Mitternacht</mark>.</td></tr>
+        <tr><td><strong>Adverbiale Bestimmung der Art und Weise</strong></td><td>Wie? Auf welche Weise?</td><td>Er arbeitet <mark>gründlich</mark>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small"><strong>So gehst du vor:</strong> Stelle zuerst die Frage mit dem ganzen Satz („Wem berichteten sie von ihren Ermittlungen?“). Die Antwort ist das markierte Satzglied („dem Kommissar“). Das Fragewort verrät dir den Namen des Satzglieds.</p>
+</section>
+
+<!-- Übung 1 -->
+<section class="stack aufgabe" aria-labelledby="u1-h">
+  <div class="eyebrow">Übung 1 · Nr. 1 des Arbeitsblatts</div>
+  <h2 id="u1-h">Der Mord zur Kaffeezeit</h2>
+  <p>Bestimme in jedem Satz das <span class="sg">markierte Satzglied</span>. Wähle die passende Frage und danach das Satzglied. Nach dem Prüfen siehst du die ganze Frage und die Antwort, so wie du sie ins Heft schreibst.</p>
+  <div class="satz-list" id="sg-list"></div>
+  <div class="row">
+    <button class="btn" type="button" id="sg-check">Prüfen</button>
+    <button class="btn sec" type="button" id="sg-show">Lösungen zeigen</button>
+    <button class="btn sec" type="button" id="sg-reset">Zurücksetzen</button>
+    <span class="fb" id="sg-fb" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="merk stack" aria-labelledby="proben-h">
+  <h2 id="proben-h">Spickzettel: Die vier Proben</h2>
+  <div class="proben">
+    <div class="stack"><h3>Umstellprobe</h3><p class="small">Du stellst die Satzglieder um. So fangen nicht alle Sätze gleich an. Das gebeugte Verb bleibt im Aussagesatz an zweiter Stelle.</p></div>
+    <div class="stack"><h3>Ersatzprobe</h3><p class="small">Du ersetzt ein Wort, das sich wiederholt, durch ein Pronomen (<em>sie, er, diese</em>) oder ein anderes passendes Wort (<em>Spuren, Hinweise</em>).</p></div>
+    <div class="stack"><h3>Weglassprobe</h3><p class="small">Du streichst, was überflüssig ist oder doppelt gesagt wird. Der Satz muss danach noch vollständig und richtig sein.</p></div>
+    <div class="stack"><h3>Erweiterungsprobe</h3><p class="small">Du ergänzt eine Angabe, damit der Satz genauer wird. Frage dich: Wann? Wo? Wie? Bei wem? Was für ein?</p></div>
+  </div>
+</section>
+
+<!-- Übung 2 -->
+<section class="stack aufgabe" aria-labelledby="u2-h">
+  <div class="eyebrow">Übung 2 · Proben erkennen</div>
+  <h2 id="u2-h">Welche Probe ist das?</h2>
+  <p>Ordne jeder Beschreibung die richtige Probe zu.</p>
+  <div class="tblwrap">
+    <table class="tbl" id="pr-tbl"><thead><tr><th>Das mache ich</th><th>Probe</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="row">
+    <button class="btn" type="button" id="pr-check">Prüfen</button>
+    <button class="btn sec" type="button" id="pr-reset">Zurücksetzen</button>
+    <span class="fb" id="pr-fb" aria-live="polite"></span>
+  </div>
+</section>
+
+<!-- Übung 3 -->
+<section class="stack aufgabe" aria-labelledby="u3-h">
+  <div class="eyebrow">Übung 3 · Nr. 2 Teil A</div>
+  <h2 id="u3-h">Umstellprobe: Satzglieder neu ordnen</h2>
+  <p>Im Teil A fängt fast jeder Satz mit „Indizien“ an. Stelle die Sätze um. Tippe die Satzglieder in einer <strong>neuen</strong> Reihenfolge an. Das gestrichelte Kästchen ist das gebeugte Verb, es gehört an die zweite Stelle. Ein Satzglied in der Zeile tippst du an, um es zurückzulegen.</p>
+  <div class="stack" id="um-list"></div>
+</section>
+
+<!-- Übung 4 -->
+<section class="stack aufgabe" aria-labelledby="u4-h">
+  <div class="eyebrow">Übung 4 · Nr. 2 Teil A</div>
+  <h2 id="u4-h">Ersatzprobe: Wiederholungen ersetzen</h2>
+  <p>Die Sätze sind jetzt umgestellt. Aber „Indizien“ und „Kommissar“ kommen noch zu oft vor. Wähle in jeder Lücke ein Wort, das passt und <strong>keine</strong> Wiederholung ist.</p>
+  <div class="text luecke" id="er-text"></div>
+  <div class="row">
+    <button class="btn" type="button" id="er-check">Prüfen</button>
+    <button class="btn sec" type="button" id="er-reset">Zurücksetzen</button>
+    <span class="fb" id="er-fb" aria-live="polite"></span>
+  </div>
+  <ul class="whylist" id="er-why"></ul>
+</section>
+
+<!-- Übung 5 -->
+<section class="stack aufgabe" aria-labelledby="u5-h">
+  <div class="eyebrow">Übung 5 · Nr. 2 Teil B</div>
+  <h2 id="u5-h">Weglassprobe: Was ist überflüssig?</h2>
+  <p>Tippe die gepunktet unterstrichenen Textstellen an, die du <strong>streichen</strong> kannst, weil sie überflüssig sind oder etwas doppelt sagen. Vorsicht: Nicht alles darf weg. Dann klicke auf „Prüfen“.</p>
+  <div class="text" id="wl-text"></div>
+  <div class="legend"><span class="l-hit">richtig gestrichen</span><span class="l-miss">kann auch weg</span><span class="l-extra">muss bleiben</span></div>
+  <div class="row">
+    <button class="btn" type="button" id="wl-check">Prüfen</button>
+    <button class="btn sec" type="button" id="wl-reset">Zurücksetzen</button>
+    <span class="fb" id="wl-fb" aria-live="polite"></span>
+  </div>
+  <ul class="whylist" id="wl-why"></ul>
+</section>
+
+<!-- Übung 6 -->
+<section class="stack aufgabe" aria-labelledby="u6-h">
+  <div class="eyebrow">Übung 6 · Nr. 2 Teil B</div>
+  <h2 id="u6-h">Erweiterungsprobe: Genauer werden</h2>
+  <p>Nach dem Streichen sind die Sätze kurz. Ergänze in jeder Lücke die Angabe, die den Satz <strong>genauer</strong> macht. Die Frage in Klammern hilft dir.</p>
+  <div class="text luecke" id="ew-text"></div>
+  <div class="row">
+    <button class="btn" type="button" id="ew-check">Prüfen</button>
+    <button class="btn sec" type="button" id="ew-reset">Zurücksetzen</button>
+    <span class="fb" id="ew-fb" aria-live="polite"></span>
+  </div>
+  <ul class="whylist" id="ew-why"></ul>
+</section>
+
+<!-- Übung 7 -->
+<section class="stack aufgabe" aria-labelledby="u7-h">
+  <div class="eyebrow">Übung 7 · Wie in der Klassenarbeit</div>
+  <h2 id="u7-h">Schreibe den überarbeiteten Text</h2>
+  <p>Jetzt bist du dran. Schreibe beide Teile neu, so wie du es im Heft machen würdest. Dein Text bleibt in diesem Browser gespeichert. Vergleiche danach mit dem Lösungsvorschlag. Es gibt mehrere richtige Lösungen.</p>
+  <div class="card stack">
+    <h3>Teil A im Original</h3>
+    <p class="vorher">Indizien am Tatort sind Hinweise auf den Täter. Ein Indiz könnte ein Fingerabdruck auf einem Gegenstand sein. Die Indizien muss der Kommissar alle aufnehmen, auch wenn er nicht weiß, ob er die Indizien benötigt. Indizien sind streng genommen kein Beweis, weshalb der Kommissar prüfen muss, ob die Indizien hieb- und stichfest sind.</p>
+    <div class="feld">
+      <label for="txt-a">Teil A: Umstellprobe und Ersatzprobe</label>
+      <textarea class="kurz" id="txt-a" placeholder="Indizien am Tatort sind Hinweise auf den Täter. Ein Fingerabdruck …"></textarea>
+    </div>
+  </div>
+  <div class="card stack">
+    <h3>Teil B im Original</h3>
+    <p class="vorher">Fingerabdrücke, die jeder Mensch hat, sind unterschiedlich, weil die Rillen (Papillarlinien) in den Fingerabdrücken jeweils anders geformt sind. Die Fingerabdrücke eines jeden Menschen verändern sich nicht. So hoffen alle Ermittler bei jedem Fall am Tatort auf Fingerabdrücke, weil sie ein Indiz sein könnten.</p>
+    <div class="feld">
+      <label for="txt-b">Teil B: Weglassprobe und Erweiterungsprobe</label>
+      <textarea class="kurz" id="txt-b" placeholder="Fingerabdrücke sind …"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" type="button" id="m-show">Lösungsvorschlag anzeigen</button>
+    <button class="btn sec" type="button" id="m-clear">Meine Texte löschen</button>
+  </div>
+  <div class="muster" id="muster" hidden>
+    <div class="teil">Teil A</div>
+    <p>Indizien am Tatort sind Hinweise auf den Täter. <span class="pq">Ein Fingerabdruck auf einem Gegenstand</span> könnte ein Indiz sein. <span class="pq">Der Kommissar</span> muss <span class="sg">alle Spuren</span> aufnehmen, auch wenn er nicht weiß, ob er <span class="sg">sie</span> benötigt. <span class="pq">Streng genommen</span> sind <span class="sg">solche Hinweise</span> kein Beweis, weshalb <span class="sg">der Ermittler</span> prüfen muss, ob <span class="sg">sie</span> hieb- und stichfest sind.</p>
+    <div class="teil">Teil B</div>
+    <p>Fingerabdrücke sind <span class="sg">bei jedem Menschen</span> unterschiedlich, weil die Rillen (Papillarlinien) jeweils anders geformt sind. Fingerabdrücke verändern sich <span class="sg">ein Leben lang</span> nicht. So hoffen alle Ermittler am Tatort auf <span class="sg">gut erkennbare</span> Fingerabdrücke, weil sie ein Indiz sein könnten.</p>
+    <p class="why">Gelb ohne Strich: umgestellt (Umstellprobe). Gelb mit grünem Strich: ersetzt (Teil A, Ersatzprobe) oder ergänzt (Teil B, Erweiterungsprobe). In Teil B fehlen „die jeder Mensch hat“, „in den Fingerabdrücken“, „eines jeden Menschen“ und „bei jedem Fall“ (Weglassprobe).</p>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="err-h">
+  <h2 id="err-h">Typische Fehler in der Klassenarbeit</h2>
+  <div class="card">
+    <ul class="fehler">
+      <li><s>Wem oder was?</s> → Das Dativobjekt erfragst du nur mit <em>Wem?</em> „Wen oder was?“ gehört zum Akkusativobjekt.</li>
+      <li>Subjekt und Akkusativobjekt verwechselt: „In der Ecke stand <strong>ein Gewehr</strong>.“ <em>Wer oder was stand in der Ecke?</em> Das Gewehr ist das Subjekt, auch wenn es hinten im Satz steht.</li>
+      <li><s>Wo wollten wir gehen?</s> → <em>Wohin wollten wir gehen?</em> Auch die Richtung ist eine adverbiale Bestimmung des Ortes.</li>
+      <li>Nur das Fragewort notiert. → Schreibe die Frage immer als <em>ganzen Satz</em> und die Antwort dazu.</li>
+      <li>„ärgerte <strong>sich</strong>“: Das „sich“ gehört zum Prädikat dazu.</li>
+      <li><s>Streng genommen Indizien sind kein Beweis.</s> → <em>Streng genommen sind Indizien kein Beweis.</em> Nach dem Umstellen steht das gebeugte Verb an zweiter Stelle.</li>
+      <li>Beim Weglassen zu viel gestrichen: Ohne „nicht“ sagt der Satz das Gegenteil.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fb(el, cls, txt) { el.className = "fb " + cls; el.textContent = txt; }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* kein Speicher verfügbar */ } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function opts(list) { return '<option value="">– wählen –</option>' + list.map(function (o, i) { return '<option value="' + i + '">' + esc(o) + '</option>'; }).join(""); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- Übung 1: Satzglieder ---------- */
+  const FR = ["Wer oder was …?", "Wen oder was …?", "Wem …?", "Wessen …?", "Wo? Wohin? Woher?", "Wann? Wie lange?", "Was tut / tat …?"];
+  const GL = ["Subjekt", "Prädikat", "Akkusativobjekt", "Dativobjekt", "Genitivobjekt", "Adverbiale Bestimmung des Ortes", "Adverbiale Bestimmung der Zeit", "Adverbiale Bestimmung der Art und Weise"];
+  /* [vor, markiert, nach, Frage-Index, Satzglied-Index, ganze Frage] */
+  const SG = [
+    ["Kommissar Schnief bat ", "seine beiden Mitarbeiter", " um tatkräftige Unterstützung bei einer Ermittlung.", 1, 2, "Wen oder was bat Kommissar Schnief um tatkräftige Unterstützung?"],
+    ["Er wartete ", "am Tatort", " lange auf die beiden.", 4, 5, "Wo wartete er lange auf die beiden?"],
+    ["", "Die beiden Mitarbeiter", " kamen um Mitternacht völlig erschöpft von ihren nächtlichen Ermittlungen zurück.", 0, 0, "Wer oder was kam um Mitternacht völlig erschöpft zurück?"],
+    ["Sie berichteten ", "dem Kommissar", " von ihren Ermittlungen:", 2, 3, "Wem berichteten sie von ihren Ermittlungen?"],
+    ["„Wir wollten ", "durch die Tür", " gehen, aber diese war verschlossen.", 4, 5, "Wohin (wodurch) wollten wir gehen?"],
+    ["Der Nachbar gab uns ", "einen Schlüssel", ".", 1, 2, "Wen oder was gab der Nachbar uns?"],
+    ["Damit öffneten wir die Tür und fanden ", "auf dem Boden der Küche", " den Toten.", 4, 5, "Wo fanden wir den Toten?"],
+    ["In der Ecke des Zimmers stand ", "ein Gewehr", ".", 0, 0, "Wer oder was stand in der Ecke des Zimmers?"],
+    ["Auf dem Tisch ", "standen", " zwei Kaffeetassen und ein Teller.", 6, 1, "Was taten zwei Kaffeetassen und ein Teller auf dem Tisch?"],
+    ["", "Mehr Spuren", " fanden wir nicht am Tatort.", 1, 2, "Wen oder was fanden wir nicht am Tatort?"],
+    ["", "Dem Nachbarn", " stellten wir viele Fragen, aber er hatte mit dem Toten seit Tagen nicht mehr Kaffee getrunken.“", 2, 3, "Wem stellten wir viele Fragen?"],
+    ["Kommissar Schnief ", "ärgerte sich", " über die Nachlässigkeit seiner Mitarbeiter.", 6, 1, "Was tat Kommissar Schnief?"],
+    ["Sofort kam ", "dem Kommissar", " eine Idee.", 2, 3, "Wem kam sofort eine Idee?"],
+    ["Er erinnerte sich ", "eines anderen Falls", ".", 3, 4, "Wessen erinnerte er sich?"],
+    ["„Nehmt den Nachbarn fest, er wird ", "des Mordes", " angeklagt.“", 3, 4, "Wessen wird er angeklagt?"]
+  ];
+  $("sg-list").innerHTML = SG.map(function (s, i) {
+    return '<div class="satz" id="sg' + i + '"><div class="nr">' + (i + 1) + '.</div><div class="inner">' +
+      '<p>' + esc(s[0]) + '<span class="sg">' + esc(s[1]) + '</span>' + esc(s[2]) + '</p>' +
+      '<div class="wahl"><div class="feld"><label for="sgf' + i + '">Frage</label><select id="sgf' + i + '">' + opts(FR) + '</select></div>' +
+      '<div class="feld"><label for="sgg' + i + '">Satzglied</label><select id="sgg' + i + '">' + opts(GL) + '</select></div></div>' +
+      '<div class="loes" id="sgl' + i + '" hidden><strong>Frage:</strong> ' + esc(s[5]) + '<br><strong>Antwort:</strong> ' + esc(s[1]) + '<br><strong>Satzglied:</strong> ' + esc(GL[s[4]]) + '</div>' +
+      '</div></div>';
+  }).join("");
+  function sgCheck(showAll) {
+    let right = 0, open = 0;
+    SG.forEach(function (s, i) {
+      const f = $("sgf" + i), g = $("sgg" + i), box = $("sg" + i);
+      if (showAll) { f.value = String(s[3]); g.value = String(s[4]); }
+      if (f.value === "" && g.value === "") { open++; f.className = ""; g.className = ""; box.className = "satz"; $("sgl" + i).hidden = true; return; }
+      const fo = f.value === String(s[3]), go = g.value === String(s[4]);
+      f.className = fo ? "ok" : "no"; g.className = go ? "ok" : "no";
+      box.className = "satz " + (fo && go ? "right" : "wrong");
+      $("sgl" + i).hidden = false;
+      if (fo && go) right++;
+    });
+    if (showAll) { fb($("sg-fb"), "mid", "Alle Lösungen sind eingetragen. Setze zurück und probiere es ohne Hilfe."); return; }
+    if (right === SG.length) fb($("sg-fb"), "ok", "Alle 15 Satzglieder richtig bestimmt. Stark!");
+    else fb($("sg-fb"), right >= 10 ? "mid" : "no", right + " von " + SG.length + " richtig" + (open ? ", " + open + " noch offen" : "") + ". Lies bei den roten Sätzen die Lösung und versuche es noch einmal.");
+  }
+  $("sg-check").addEventListener("click", function () { sgCheck(false); });
+  $("sg-show").addEventListener("click", function () { sgCheck(true); });
+  $("sg-reset").addEventListener("click", function () {
+    SG.forEach(function (_, i) { $("sgf" + i).value = ""; $("sgg" + i).value = ""; $("sgf" + i).className = ""; $("sgg" + i).className = ""; $("sg" + i).className = "satz"; $("sgl" + i).hidden = true; });
+    fb($("sg-fb"), "", "");
+  });
+
+  /* ---------- Übung 2: Proben erkennen ---------- */
+  const PN = ["Umstellprobe", "Ersatzprobe", "Weglassprobe", "Erweiterungsprobe"];
+  const PR = shuffle([
+    ["Ich stelle die Satzglieder um, damit nicht jeder Satz gleich anfängt.", 0],
+    ["Ich tausche ein wiederholtes Wort gegen ein Pronomen oder ein anderes passendes Wort.", 1],
+    ["Ich streiche, was überflüssig ist oder doppelt gesagt wird.", 2],
+    ["Ich ergänze eine Angabe, damit der Satz genauer wird.", 3],
+    ["Aus „Die Indizien prüft der Kommissar“ wird „Der Kommissar prüft die Indizien“.", 0],
+    ["Aus „ob er die Indizien benötigt“ wird „ob er sie benötigt“.", 1]
+  ]);
+  $("pr-tbl").querySelector("tbody").innerHTML = PR.map(function (p, i) {
+    return '<tr><td><label for="pr' + i + '" style="font-weight:400;font-size:inherit">' + esc(p[0]) + '</label></td><td><select id="pr' + i + '">' + opts(PN) + '</select></td></tr>';
+  }).join("");
+  $("pr-check").addEventListener("click", function () {
+    let r = 0;
+    PR.forEach(function (p, i) { const s = $("pr" + i); const ok = s.value === String(p[1]); s.className = s.value === "" ? "" : (ok ? "ok" : "no"); if (ok) r++; });
+    fb($("pr-fb"), r === PR.length ? "ok" : "no", r === PR.length ? "Alles richtig zugeordnet." : r + " von " + PR.length + " richtig. Schau noch einmal in den Spickzettel.");
+  });
+  $("pr-reset").addEventListener("click", function () { PR.forEach(function (_, i) { $("pr" + i).value = ""; $("pr" + i).className = ""; }); fb($("pr-fb"), "", ""); });
+
+  /* ---------- Übung 3: Umstellprobe ---------- */
+  /* parts: Satzglieder in Originalreihenfolge; verb: Index des gebeugten Verbs; last: Index, der am Ende bleibt; ok: erlaubte neue Reihenfolgen; frei: jede Reihenfolge mit Verb an Stelle 2 */
+  const UM = [
+    { parts: ["er", "wartete", "am Tatort", "lange", "auf die beiden"], verb: 1, frei: true, pron: 0, tip: "Zum Aufwärmen ein Satz aus dem Krimi. Hier gibt es viele richtige Lösungen." },
+    { parts: ["ein Indiz", "könnte", "ein Fingerabdruck auf einem Gegenstand", "sein"], verb: 1, last: 3, ok: ["2,1,0,3"] },
+    { parts: ["die Indizien", "muss", "der Kommissar", "alle", "aufnehmen"], verb: 1, last: 4, ok: ["2,1,0,3,4"] },
+    { parts: ["Indizien", "sind", "streng genommen", "kein Beweis"], verb: 1, ok: ["2,1,0,3"] }
+  ];
+  function satzText(u, order) { return order.map(function (p, k) { return k === 0 ? cap(u.parts[p]) : u.parts[p]; }).join(" ") + "."; }
+  UM.forEach(function (u, n) {
+    const el = document.createElement("div"); el.className = "bau";
+    const orig = u.parts.map(function (_, i) { return i; });
+    el.innerHTML = '<p class="vorher">' + (u.tip ? esc(u.tip) + " " : "") + 'Ausgangssatz: <strong>' + esc(satzText(u, orig)) + '</strong></p>' +
+      '<div class="zeile" id="umz' + n + '" aria-label="Dein neuer Satz"></div><div class="bank" id="umb' + n + '"></div>' +
+      '<div class="row"><button class="btn sec" type="button" id="umr' + n + '">Neu anfangen</button><span class="fb" id="umf' + n + '" aria-live="polite"></span></div>';
+    $("um-list").appendChild(el);
+    let order = [];
+    const bankOrder = shuffle(orig);
+    function draw() {
+      $("umz" + n).innerHTML = order.map(function (p, k) { return '<button type="button" class="glied' + (p === u.verb ? " verb" : "") + '" data-p="' + p + '">' + esc(k === 0 ? cap(u.parts[p]) : u.parts[p]) + '</button>'; }).join("");
+      $("umb" + n).innerHTML = bankOrder.filter(function (p) { return order.indexOf(p) < 0; }).map(function (p) { return '<button type="button" class="glied' + (p === u.verb ? " verb" : "") + '" data-p="' + p + '">' + esc(u.parts[p]) + '</button>'; }).join("");
+      const f = $("umf" + n); el.classList.remove("right");
+      if (order.length < u.parts.length) { fb(f, "", ""); return; }
+      const key = order.join(",");
+      if (key === orig.join(",")) fb(f, "mid", "Das ist der Ausgangssatz. Stelle ein anderes Satzglied an den Anfang.");
+      else if (order[1] !== u.verb) fb(f, "no", "Das gebeugte Verb „" + u.parts[u.verb] + "“ muss an zweiter Stelle stehen.");
+      else if (u.last !== undefined && order[order.length - 1] !== u.last) fb(f, "no", "„" + u.parts[u.last] + "“ bleibt am Satzende.");
+      else if (u.frei ? (order[0] === u.pron || order[2] === u.pron) : u.ok.indexOf(key) >= 0) { fb(f, "ok", "Richtig umgestellt: " + satzText(u, order)); el.classList.add("right"); }
+      else if (u.frei) fb(f, "mid", "Fast. „" + cap(u.parts[u.pron]) + "“ steht am besten direkt vor oder direkt nach dem Verb.");
+      else fb(f, "mid", "Das klingt holprig. Probiere ein anderes Satzglied an erster Stelle.");
+    }
+    el.addEventListener("click", function (e) {
+      const b = e.target.closest(".glied"); if (!b) return;
+      const p = Number(b.dataset.p); const at = order.indexOf(p);
+      if (at >= 0) order.splice(at, 1); else order.push(p);
+      draw();
+    });
+    $("umr" + n).addEventListener("click", function () { order = []; draw(); });
+    draw();
+  });
+
+  /* ---------- Lückentexte (Übung 4 und 6) ---------- */
+  /* Lücke: { o: [[Text, Wertung, Begründung]] }, Wertung: 1 richtig, 0 Wiederholung/ungenau, -1 falsch */
+  function luecken(prefix, parts, doneMsg) {
+    let n = 0; const gaps = [];
+    $(prefix + "-text").innerHTML = parts.map(function (p) {
+      if (typeof p === "string") return esc(p);
+      const i = n++; const o = shuffle(p.o); gaps.push(o);
+      return (p.q ? '<span class="muted small">(' + esc(p.q) + ')</span> ' : "") + '<select id="' + prefix + i + '" aria-label="Lücke ' + (i + 1) + '">' + opts(o.map(function (x) { return x[0]; })) + '</select>';
+    }).join("");
+    $(prefix + "-check").addEventListener("click", function () {
+      let r = 0; const why = [];
+      gaps.forEach(function (o, i) {
+        const s = $(prefix + i); if (s.value === "") { s.className = ""; return; }
+        const c = o[Number(s.value)];
+        s.className = c[1] === 1 ? "ok" : (c[1] === 0 ? "mid" : "no");
+        if (c[1] === 1) r++;
+        why.push('<li class="' + (c[1] === 1 ? "ok" : "no") + '">Lücke ' + (i + 1) + ' „' + esc(c[0] || "nichts") + '“: ' + esc(c[2]) + '</li>');
+      });
+      $(prefix + "-why").innerHTML = why.join("");
+      fb($(prefix + "-fb"), r === gaps.length ? "ok" : "no", r === gaps.length ? doneMsg : r + " von " + gaps.length + " Lücken passen. Lies die Hinweise unten.");
+    });
+    $(prefix + "-reset").addEventListener("click", function () {
+      gaps.forEach(function (_, i) { $(prefix + i).value = ""; $(prefix + i).className = ""; });
+      $(prefix + "-why").innerHTML = ""; fb($(prefix + "-fb"), "", "");
+    });
+  }
+  const REP = "Das ist die Wiederholung aus dem Original. Ersetze das Wort.";
+  luecken("er", [
+    "Indizien am Tatort sind Hinweise auf den Täter. Ein Fingerabdruck auf einem Gegenstand könnte ein Indiz sein. Der Kommissar muss ",
+    { o: [["alle Spuren", 1, "Passt. „Spuren“ bedeutet hier dasselbe wie „Indizien“."], ["die Indizien alle", 0, REP], ["ihn", -1, "„ihn“ steht für ein einzelnes männliches Nomen, nicht für „die Indizien“."]] },
+    " aufnehmen, auch wenn er nicht weiß, ob er ",
+    { o: [["sie", 1, "Passt. Das Pronomen „sie“ steht für die Spuren."], ["die Indizien", 0, REP], ["es", -1, "„es“ passt nicht zu einem Nomen im Plural."]] },
+    " benötigt. Streng genommen sind ",
+    { o: [["solche Hinweise", 1, "Passt. „Hinweise“ kennst du aus dem ersten Satz als anderes Wort für Indizien."], ["Indizien", 0, REP], ["Beweise", -1, "„Beweise sind kein Beweis“ ergibt keinen Sinn. Ein Indiz ist gerade kein Beweis."]] },
+    " kein Beweis, weshalb ",
+    { o: [["der Ermittler", 1, "Passt. „Ermittler“ ist ein anderes Wort für den Kommissar."], ["er", 1, "Passt. Das Pronomen „er“ steht für den Kommissar."], ["der Kommissar", 0, REP], ["der Täter", -1, "Der Täter prüft keine Indizien. Der Sinn darf sich nicht ändern."]] },
+    " prüfen muss, ob ",
+    { o: [["sie", 1, "Passt. „sie“ steht für die Hinweise."], ["die Indizien", 0, REP], ["er", -1, "„er“ würde sich auf den Kommissar beziehen, nicht auf die Indizien."]] },
+    " hieb- und stichfest sind."
+  ], "Alle Wiederholungen sind ersetzt. So liest sich der Text viel besser.");
+
+  luecken("ew", [
+    "Fingerabdrücke sind ",
+    { q: "Bei wem?", o: [["bei jedem Menschen", 1, "Passt. Jetzt weiß man, worauf sich „unterschiedlich“ bezieht."], ["leider", -1, "Das ist eine Wertung und macht den Satz nicht genauer."], ["manchmal", -1, "Das stimmt inhaltlich nicht: Sie sind immer unterschiedlich."]] },
+    " unterschiedlich, weil die Rillen (Papillarlinien) jeweils anders geformt sind. Fingerabdrücke verändern sich ",
+    { q: "Wie lange?", o: [["ein Leben lang", 1, "Passt. Die Zeitangabe macht die Aussage genauer."], ["am Tatort", -1, "Eine Ortsangabe passt hier nicht zum Sinn."], ["vielleicht", -1, "Damit wird der Satz unsicherer, nicht genauer."]] },
+    " nicht. So hoffen alle Ermittler am Tatort auf ",
+    { q: "Was für welche?", o: [["gut erkennbare", 1, "Passt. Nur deutliche Abdrücke helfen den Ermittlern."], ["schöne", -1, "Ob ein Fingerabdruck schön ist, spielt für die Ermittlung keine Rolle."], ["keine", -1, "Das dreht den Sinn um: Die Ermittler hoffen ja auf Fingerabdrücke."]] },
+    " Fingerabdrücke, weil sie ein Indiz sein könnten."
+  ], "Alle drei Ergänzungen passen. Der Text ist jetzt genauer.");
+
+  /* ---------- Übung 5: Weglassprobe ---------- */
+  /* [Text, antippbar?, streichbar?, Begründung] */
+  const WL = [
+    ["Fingerabdrücke, "],
+    ["die jeder Mensch hat,", 1, 1, "Das weiß jeder. Der Nebensatz macht den Satz nur lang."],
+    [" sind "],
+    ["unterschiedlich", 1, 0, "Das ist die Hauptaussage des Satzes."],
+    [", weil die Rillen (Papillarlinien) "],
+    ["in den Fingerabdrücken", 1, 1, "Wiederholung: Es geht im ganzen Satz schon um Fingerabdrücke."],
+    [" jeweils anders geformt sind. Die Fingerabdrücke "],
+    ["eines jeden Menschen", 1, 1, "Dass jeder Mensch gemeint ist, steht schon im ersten Satz."],
+    [" verändern sich "],
+    ["nicht", 1, 0, "Ohne „nicht“ sagt der Satz das Gegenteil."],
+    [". So hoffen alle Ermittler "],
+    ["bei jedem Fall", 1, 1, "„Alle Ermittler … am Tatort“ sagt das bereits."],
+    [" "],
+    ["am Tatort", 1, 0, "Die Ortsangabe ist wichtig: Dort werden die Spuren gesucht."],
+    [" auf Fingerabdrücke, "],
+    ["weil sie ein Indiz sein könnten", 1, 0, "Das ist die Begründung. Ohne sie fehlt der Zusammenhang."],
+    ["."]
+  ];
+  $("wl-text").innerHTML = WL.map(function (w, i) {
+    return w[1] ? '<button type="button" class="tok seg" aria-pressed="false" data-i="' + i + '">' + esc(w[0]) + '</button>' : esc(w[0]);
+  }).join("");
+  $("wl-text").addEventListener("click", function (e) {
+    const b = e.target.closest(".tok"); if (!b) return;
+    b.classList.remove("hit", "miss", "extra");
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  });
+  $("wl-check").addEventListener("click", function () {
+    let hit = 0, wrong = 0, total = 0; const why = [];
+    $("wl-text").querySelectorAll(".tok").forEach(function (b) {
+      const w = WL[Number(b.dataset.i)]; const on = b.getAttribute("aria-pressed") === "true";
+      b.classList.remove("hit", "miss", "extra");
+      if (w[2]) total++;
+      if (on && w[2]) { b.classList.add("hit"); hit++; why.push('<li class="ok">„' + esc(w[0]) + '“ kann weg: ' + esc(w[3]) + '</li>'); }
+      else if (on && !w[2]) { b.classList.add("extra"); wrong++; why.push('<li class="no">„' + esc(w[0]) + '“ muss bleiben: ' + esc(w[3]) + '</li>'); }
+      else if (!on && w[2]) { b.classList.add("miss"); why.push('<li class="no">„' + esc(w[0]) + '“ kann auch weg: ' + esc(w[3]) + '</li>'); }
+    });
+    $("wl-why").innerHTML = why.join("");
+    if (hit === total && !wrong) fb($("wl-fb"), "ok", "Genau diese vier Stellen sind überflüssig.");
+    else fb($("wl-fb"), "no", hit + " von " + total + " gefunden" + (wrong ? ", " + wrong + " zu viel gestrichen" : "") + ".");
+  });
+  $("wl-reset").addEventListener("click", function () {
+    $("wl-text").querySelectorAll(".tok").forEach(function (b) { b.classList.remove("hit", "miss", "extra"); b.setAttribute("aria-pressed", "false"); });
+    $("wl-why").innerHTML = ""; fb($("wl-fb"), "", "");
+  });
+
+  /* ---------- Übung 7: Text schreiben ---------- */
+  ["txt-a", "txt-b"].forEach(function (id) {
+    const t = $(id); const saved = load("sgw-" + id); if (saved) t.value = saved;
+    t.addEventListener("input", function () { store("sgw-" + id, t.value); });
+  });
+  $("m-show").addEventListener("click", function () {
+    const m = $("muster"); m.hidden = !m.hidden;
+    $("m-show").textContent = m.hidden ? "Lösungsvorschlag anzeigen" : "Lösungsvorschlag ausblenden";
+  });
+  $("m-clear").addEventListener("click", function () { ["txt-a", "txt-b"].forEach(function (id) { $(id).value = ""; store("sgw-" + id, ""); }); });
+})();
+</script>
